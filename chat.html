@@ -45,7 +45,8 @@ sendNewChatButton.addEventListener("click", () => {
 
 function displayChat(newMessage) {
     let newText = document.createElement("p");
-    newText.innerText = `${newMessage.username}: ${newMessage.message}`;
+    let authorName = username == newMessage.username ? "You" : newMessage.username
+    newText.innerText = `${authorName}: ${newMessage.message}`;
     let chatContainer = document.getElementById("chat-container");
     chatContainer.appendChild(newText);
 }
